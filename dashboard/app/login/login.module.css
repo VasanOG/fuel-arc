@@ -47,6 +47,17 @@
   color: var(--ink-60);
 }
 
+.reviewers {
+  margin: calc(-1 * var(--s-3)) 0 var(--s-5);
+  font-size: var(--t-small);
+  color: var(--ink-60);
+}
+
+.reviewers code {
+  font-size: 0.95em;
+  color: var(--ink);
+}
+
 .noticeBad,
 .noticeQuiet {
   margin: 0 0 var(--s-5);

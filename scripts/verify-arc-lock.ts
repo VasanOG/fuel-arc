@@ -650,7 +650,7 @@ async function main(): Promise<void> {
       let balances: ReturnType<typeof policy.doorVerdict> extends never ? never : import("../demo/try-it/policy.js").Balances | null = { agentBaseUnits: 5_000_000n, shopBaseUnits: 2_000_000n, readAt: Date.now() };
       const openDoor = (): import("node:http").Server => {
         const app = createDoorApp({
-          fuelUrl, agentKey: "ag-test", shopUrl, approverUrl, allowedOrigin: origin, pauseFile, logFile,
+          fuelUrl, agentKey: "ag-test", shopUrl, approverUrl, allowedOrigin: origin, ownOrigin: "https://door.example", pauseFile, logFile,
           balances: () => balances,
           clientAddress: (req) => String(req.headers["x-test-client"] ?? "anon"),
           log: () => {},
@@ -874,6 +874,13 @@ async function main(): Promise<void> {
         const other = await call("POST", "/try/buy", { item: "basic" }, { origin: "https://other.example", "x-test-client": "judge-o" });
         assert(other.status === 403 && asked.length === 0, "AL-8: any other origin is refused before anything reaches Fuel");
         assertEqual((await fetch(`${doorUrl}/try/buy`, { method: "OPTIONS", headers: { origin } })).status, 204, "AL-8: the preflight for the allowed origin succeeds");
+        // (The day's cap is spent by now, so this reaches the gate, not Fuel; what
+        // it shows is that the origin check let it through to the gate.)
+        const own = await call("POST", "/try/buy", { item: "basic" }, { origin: "https://door.example", "x-test-client": "judge-own" });
+        assert(own.status !== 403 && own.json.error !== "this origin may not use the demo", "AL-8: the door's own origin (the dashboard's Try panel) is not refused by the origin check");
+        assertEqual(own.headers.get("access-control-allow-origin"), null, "AL-8: the door's own origin gets no CORS header; it needs none");
+        const lookalike = await call("POST", "/try/buy", { item: "basic" }, { origin: "https://door.example.evil", "x-test-client": "judge-look" });
+        assert(lookalike.status === 403, "AL-8: an origin that only starts with the door's own is refused");
         assertEqual((await fetch(`${doorUrl}/api/agents`)).status, 404, "AL-8: the door has no route but its own three and /health");
       } finally {
         doorServer.close();
