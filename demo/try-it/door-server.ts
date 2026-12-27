@@ -11,6 +11,8 @@
  *   TRYIT_SHOP_URL             http://127.0.0.1:3210
  *   TRYIT_APPROVER_URL         http://127.0.0.1:3230
  *   TRYIT_ALLOWED_ORIGIN       https://vasanog.github.io
+ *   PUBLIC_ORIGIN              the door's own public origin, where the
+ *                              dashboard is served (unset: none)
  *   TRYIT_PAUSE_FILE           ~/.fuel-arc/tryit.paused
  *   TRYIT_LOG_FILE             ~/.fuel-arc/tryit-log.jsonl
  *   TRYIT_TRUST_FLY_CLIENT_IP  "1" when the Fly proxy is the only way in:
@@ -60,6 +62,7 @@ const app = createDoorApp({
   shopUrl: process.env.TRYIT_SHOP_URL ?? "http://127.0.0.1:3210",
   approverUrl: process.env.TRYIT_APPROVER_URL ?? "http://127.0.0.1:3230",
   allowedOrigin: process.env.TRYIT_ALLOWED_ORIGIN ?? "https://vasanog.github.io",
+  ownOrigin: process.env.PUBLIC_ORIGIN || undefined,
   pauseFile: process.env.TRYIT_PAUSE_FILE ?? join(dir, "tryit.paused"),
   logFile: process.env.TRYIT_LOG_FILE ?? join(dir, "tryit-log.jsonl"),
   balances: () => balances,

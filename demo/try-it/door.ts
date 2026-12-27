@@ -33,8 +33,15 @@ export interface DoorOptions {
   agentKey: string;
   shopUrl: string;
   approverUrl: string;
-  /** The one web origin whose pages may call this door from a browser. */
+  /** The one other web origin whose pages may call this door from a browser. */
   allowedOrigin: string;
+  /**
+   * The door's own public origin (on Fly, PUBLIC_ORIGIN): the dashboard is
+   * served from it, so its Try panel calls the door same-origin. A browser
+   * still sends Origin on a same-origin POST, so without this the door would
+   * refuse its own dashboard. Unset: only allowedOrigin.
+   */
+  ownOrigin?: string;
   pauseFile: string;
   /** Append-only JSONL of every attempt forwarded to Fuel. */
   logFile: string;
@@ -149,10 +156,14 @@ export function createDoorApp(options: DoorOptions): express.Express {
   app.set("trust proxy", false);
   app.use(express.json({ limit: "1kb" }));
 
-  // CORS: exactly one origin, no credentials, and only the three routes below.
+  // CORS: exactly one other origin, no credentials, and only the three routes
+  // below. The door's own origin needs no CORS headers (it is same-origin), only
+  // not to be refused.
   app.use("/try", (req, res, next) => {
     const origin = req.headers.origin;
-    if (origin === options.allowedOrigin) {
+    if (options.ownOrigin !== undefined && origin === options.ownOrigin) {
+      // same-origin: the dashboard's Try panel
+    } else if (origin === options.allowedOrigin) {
       res.set("Access-Control-Allow-Origin", origin);
       res.set("Vary", "Origin");
       res.set("Access-Control-Allow-Methods", "GET, POST");

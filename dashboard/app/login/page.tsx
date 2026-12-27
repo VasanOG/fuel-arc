@@ -22,8 +22,9 @@ export const dynamic = "force-dynamic";
  * NOR IS THERE A "FORGOT YOUR PASSWORD" LINK. Fuel sends no email, so there is
  * no self-serve reset to offer, and a link that opened a form which could never
  * deliver anything would be worse than saying nothing. The recovery path today
- * is `scripts/set-password.ts`, run by someone with access to the machine; the
- * note at the bottom says so rather than leaving a person guessing.
+ * is `scripts/set-password.ts`, run by someone with access to the machine. The
+ * footer now says only that accounts are by invitation (the sign-in page is a
+ * demo's first screen, so it leads with what Fuel is).
  */
 
 /**
@@ -70,8 +71,8 @@ export default async function LoginPage({
         <p className={styles.brand}>Fuel</p>
         <h1 className={styles.title}>Sign in</h1>
         <p className={styles.lead}>
-          Fuel needs to know who you are before it will show you a company&rsquo;s money. A decision
-          you make here is recorded against your name, not against a shared key.
+          Fuel gives AI agents a wallet with spending limits, and makes a person approve anything
+          unusual.
         </p>
 
         {notice && (
@@ -146,8 +147,7 @@ export default async function LoginPage({
         </form>
 
         <p className={styles.foot}>
-          Accounts are created by invitation only. If you are locked out of one you own, its
-          password can be reset from the machine Fuel runs on.
+          Accounts are by invitation.
         </p>
       </main>
     </div>

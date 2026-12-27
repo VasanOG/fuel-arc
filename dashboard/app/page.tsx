@@ -2,6 +2,7 @@ import Link from "next/link";
 import { unstable_rethrow } from "next/navigation";
 import { getAttentionItems, getCompany, listAgents, listTeams } from "@/lib/fuel";
 import { ExportPanel } from "@/components/ExportPanel";
+import { TryPaymentPanel } from "@/components/TryPaymentPanel";
 import { PageHeader } from "@/components/shell/PageHeader";
 import { StatusPill } from "@/components/ui";
 import { attentionLine, type AttentionLine } from "@/lib/attention";
@@ -45,6 +46,9 @@ export default async function OverviewPage() {
         title="Overview"
         description="What Fuel is governing right now, and what needs a person."
       />
+
+      {/* Renders only where the demo's Try-it door is routed (the Fly demo). */}
+      <TryPaymentPanel />
 
       {/*
         TWO BLOCKS, NAMED, NOT ONE ROW OF SEVEN FIGURES.

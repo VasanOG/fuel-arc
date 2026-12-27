@@ -100,6 +100,7 @@ pids+=($!)
 # The door: the agent key only, on loopback; the front is the only way in.
 env -i "${BASE[@]}" HOME=/home/tryit TMPDIR=/tmp/tryit FUEL_AGENT_KEY="$FUEL_AGENT_KEY" PORT=3221 \
   TRYIT_TRUST_FLY_CLIENT_IP=1 TRYIT_ALLOWED_ORIGIN="${TRYIT_ALLOWED_ORIGIN:-https://vasanog.github.io}" \
+  PUBLIC_ORIGIN="$PUBLIC_ORIGIN" \
   TRYIT_PAUSE_FILE="$TRYIT_PAUSE_FILE" TRYIT_LOG_FILE="$TRYIT_LOG_FILE" \
   runuser -u tryit -- node --import tsx demo/try-it/door-server.ts &
 pids+=($!)
