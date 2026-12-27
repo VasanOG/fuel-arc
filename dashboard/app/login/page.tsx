@@ -74,6 +74,16 @@ export default async function LoginPage({
           Fuel gives AI agents a wallet with spending limits, and makes a person approve anything
           unusual.
         </p>
+        {/*
+          The shared reviewer login, already published on the proof page
+          (docs/arc/index.html) and in docs/arc/submission.md. It belongs to the
+          demo company only.
+        */}
+        <p className={styles.reviewers}>
+          Reviewers: sign in with company <code>default-company-neef</code>, email{" "}
+          <code>judges@fuel.demo</code>, password <code>fuel-arc-judge-bb3ddd</code>, then press a
+          button under Try a payment on the Overview.
+        </p>
 
         {notice && (
           <p
